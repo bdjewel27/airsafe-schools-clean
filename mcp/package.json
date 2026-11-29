@@ -1,0 +1,19 @@
+{
+  "name": "airsafe-mcp-shared",
+  "version": "1.2.0",
+  "description": "Deprecated compatibility alias pointing to canonical services/mcp (airsafe-mcp-server) per P3-08.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "npm --prefix ../services/mcp run build && tsc",
+    "test": "npm --prefix ../services/mcp test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.712.0",
+    "@aws-sdk/lib-dynamodb": "^3.712.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

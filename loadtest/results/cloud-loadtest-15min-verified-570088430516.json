@@ -1,0 +1,29 @@
+{
+  "run_id": "1795652002138-240425",
+  "aws_account_id": "570088430516",
+  "region": "ap-southeast-2",
+  "target_queue": "airsafe-ingestion-queue-dev",
+  "dlq_queue": "airsafe-ingestion-dlq-dev",
+  "dynamodb_table": "AirSafe-Readings-dev",
+  "start_time_utc": "2026-11-26T00:13:22.139Z",
+  "end_time_utc": "2026-11-26T00:29:14.539Z",
+  "sqs_duration_seconds": 900.09,
+  "end_to_end_duration_seconds": 952.4,
+  "latency_ms": {
+    "p50": 336,
+    "p95": 472,
+    "p99": 992
+  },
+  "sent_events": 88700,
+  "enqueue_failed_events": 0,
+  "processed_in_db_events": 88700,
+  "recovered_in_db_events": 0,
+  "total_persisted_events": 88700,
+  "dlq_observed_events": 0,
+  "dlq_remaining_events": 0,
+  "failed_or_missing_events": 0,
+  "sqs_intake_throughput_eps": 98.55,
+  "end_to_end_db_throughput_eps": 93.13,
+  "zero_data_loss_verified": true,
+  "status": "PASSED_ZERO_DATA_LOSS"
+}

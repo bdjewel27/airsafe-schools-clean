@@ -1,0 +1,71 @@
+name: Security Scan
+
+on:
+  push:
+    branches: ['*']
+    tags: ['*']
+  pull_request:
+    branches: ['*']
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+jobs:
+  gitleaks:
+    name: Mandatory Gitleaks & Full-Ref Secret Scanner (Fail-Closed)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code (Full History, Branches & Tags)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch All Git References (All Branches & Old Tags)
+        run: |
+          git fetch origin "+refs/heads/*:refs/heads/*" "+refs/tags/*:refs/tags/*" --prune || git fetch --all --tags --prune
+
+      - name: Install Gitleaks CLI
+        run: |
+          GITLEAKS_VERSION="8.30.1"
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o /tmp/gitleaks.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          sudo mv /tmp/gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+
+      - name: Scan All Branches, Tags & Full History with Gitleaks (Hard Gate 1)
+        run: |
+          gitleaks git --log-opts="--all" --config=.gitleaks.toml --redact --verbose
+          gitleaks dir . --config=.gitleaks.toml --redact --verbose
+
+      - name: Setup Node.js for Custom Common Password & JWT Audit
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify Zero Common Passwords & JWT Secrets Across All Refs
+        run: |
+          node scripts/audit-git-secrets.js --ci-check
+
+  commit-hygiene:
+    name: Atomic Commit Structure & Signature Policy Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code (Full History)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate Atomic Commit Messages & Size Discipline
+        if: github.event_name == 'pull_request'
+        run: |
+          node scripts/check-commit-hygiene.js --range "origin/${{ github.base_ref }}..HEAD"
+
+      - name: Report Signed Commit Verification Status
+        run: |
+          echo "Recent commit signature states (%G? = G valid, U untrusted, B bad, N none):"
+          git log -n 10 --format="%h %G? %s"

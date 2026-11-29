@@ -1,0 +1,58 @@
+# AirSafe Schools Strict Gitleaks Secret Scanning Configuration
+# Enforces mandatory fail-closed scanning across all branches, tags, and PR refs in CI
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "airsafe-common-hardcoded-password"
+description = "Detects hardcoded common, demo, or weak literal passwords in source or documentation"
+regex = '''(?i)(?:AirSafe@[0-9]{4}|DmsTeacher|DmsPrincipal|ChsTeacher|ChsCoordinator|ChsPrincipal|RajTeacher|RajCoordinator|(?:password|passwd|pwd)\s*[:=]\s*["']([^"'\s$<>{}]{8,})["'])'''
+keywords = ["password", "passwd", "pwd", "AirSafe@", "DmsTeacher", "DmsPrincipal", "ChsTeacher", "RajTeacher"]
+
+  [rules.allowlist]
+  regexes = [
+    '''(?i)<.*password.*>''',
+    '''(?i)example|placeholder|changeme|wrong[-_]?pass|invalid[-_]?pass|bad[-_]?pass|test[-_]?pass|dummy|sample|password123!''',
+    '''(?i)(?:StrongTestPass|NewValidPass|ResetDemoPass)'''
+  ]
+  paths = [
+    '''scripts/audit-git-secrets\.js$''',
+    '''services/api/src/__tests__/''',
+    '''android/app/src/(?:test|androidTest)/'''
+  ]
+
+[[rules]]
+id = "airsafe-jwt-secret"
+description = "Detects hardcoded JWT signing secrets or private HMAC keys"
+regex = '''(?i)(?:JWT_SECRET|MCP_JWT_SECRET|AIRSAFE_KEYSTORE_PASSWORD|AIRSAFE_KEY_PASSWORD)\s*[:=]\s*["']([^"'\s$<>]{10,})["']'''
+keywords = ["JWT_SECRET", "MCP_JWT_SECRET", "AIRSAFE_KEYSTORE_PASSWORD", "AIRSAFE_KEY_PASSWORD"]
+
+  [rules.allowlist]
+  regexes = [
+    '''<.*>''',
+    '''test[-_](?:jwt|mcp)[-_]secret''',
+    '''\[REDACTED\]''',
+    '''stale-env-secret-must-not-be-used'''
+  ]
+  paths = [
+    '''services/api/src/__tests__/'''
+  ]
+
+[allowlist]
+description = "Global allowlists for generated build artifacts and safe placeholders"
+paths = [
+  '''node_modules''',
+  '''dist''',
+  '''infra/cdk\.out''',
+  '''android/app/build''',
+  '''\.gradle''',
+  '''\.git'''
+]
+regexes = [
+  '''<PROVIDED_VIA_AWS_SECRETS_MANAGER>''',
+  '''<PROVIDED_VIA_OUT_OF_BAND_EMAIL>''',
+  '''<reviewer-keystore-password>''',
+  '''\[REDACTED_PASSWORD\]''',
+  '''\[REDACTED_SECRET\]'''
+]

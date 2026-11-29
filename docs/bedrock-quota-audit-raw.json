@@ -1,0 +1,44 @@
+{
+  "verified": true,
+  "verified_at_utc": "2026-11-26T00:10:09.370Z",
+  "status": "QUOTA_ZERO",
+  "account_id": "570088430516",
+  "arn": "arn:aws:sts::570088430516:assumed-role/AccountFullAccessRole/0428b438-90f1-7065-3d4b-0c8c811d60bf",
+  "region": "ap-southeast-2",
+  "quotas": [
+    {
+      "quota_code": "L-CFA4FA0D",
+      "quota_name": "On-demand model inference tokens per minute for Amazon Nova Micro",
+      "value": 0,
+      "adjustable": false,
+      "error": null
+    },
+    {
+      "quota_code": "L-70423BF8",
+      "quota_name": "On-demand model inference tokens per minute for Amazon Nova Lite",
+      "value": 0,
+      "adjustable": false,
+      "error": null
+    },
+    {
+      "quota_code": "L-DC7FF66C",
+      "quota_name": "Cross-region model inference tokens per minute for Amazon Nova Micro",
+      "value": 0,
+      "adjustable": true,
+      "error": null
+    },
+    {
+      "quota_code": "L-7C42E72A",
+      "quota_name": "Cross-region model inference tokens per minute for Amazon Nova Lite",
+      "value": 0,
+      "adjustable": true,
+      "error": null
+    }
+  ],
+  "quota_increase_requests": [],
+  "quota_increase_history_error": null,
+  "support_cases": [],
+  "support_cases_error": "aws: [ERROR]: An error occurred (SubscriptionRequiredException) when calling the DescribeCases operation: Amazon Web Services Premium Support Subscription is required to use this service.",
+  "claim_quota_request_submitted": false,
+  "note": "No Bedrock Nova quota increase request or AWS Support case found for this account/region."
+}

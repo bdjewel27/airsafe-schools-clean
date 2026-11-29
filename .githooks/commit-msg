@@ -1,0 +1,3 @@
+#!/bin/sh
+# Enforce P2-25 & P2-26 Atomic Commit Hygiene before finalizing any commit
+node scripts/check-commit-hygiene.js --msg-file "$1"

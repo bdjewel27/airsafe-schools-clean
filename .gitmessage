@@ -1,0 +1,12 @@
+# <type>(<scope>): <concise summary of purpose (10-72 chars)>
+# Types: feat | fix | security | refactor | test | infra | docs | ci | chore
+# Keep ONE logical change per commit so it is easy to review and revert.
+
+# Why (Root cause or motivation — required for multi-file / >20-line changes):
+# -
+
+# What changed:
+# -
+
+# Verification & Revert notes:
+# -

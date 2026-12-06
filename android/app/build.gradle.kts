@@ -161,7 +161,7 @@ dependencies {
     implementation("com.google.firebase:firebase-messaging:24.1.0")
 
     // Hilt (Dependency Injection)
-    implementation("com.google.dagger:hilt-android:2.51.1")
+    implementation("com.google.dagger:hilt-android:2.61")
     ksp("com.google.dagger:hilt-android-compiler:2.51.1")
 
     // Room Database
